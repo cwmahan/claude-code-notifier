@@ -55,6 +55,7 @@ detect_originating_app() {
             *"iTerm"*) echo "iterm"; return ;;
             *"Ghostty"*) echo "ghostty"; return ;;
             *"Alacritty"*) echo "alacritty"; return ;;
+            *"warp"*) echo "warp"; return ;;
         esac
         
         current_pid=$(ps -o ppid= -p "$current_pid" 2>/dev/null | xargs)
@@ -80,6 +81,7 @@ get_bundle_id() {
         "iterm") echo "com.googlecode.iterm2" ;;
         "ghostty") echo "com.mitchellh.ghostty" ;;
         "alacritty") echo "org.alacritty" ;;
+        "warp") echo "dev.warp.Warp-Stable" ;;
         *) echo "" ;;
     esac
 }
@@ -94,6 +96,7 @@ get_focused_app() {
         "iTerm") echo "iterm" ;;
         "Ghostty") echo "ghostty" ;;
         "Cursor") echo "cursor" ;;
+        "Warp") echo "warp" ;;
         *) echo "$focused_app_full" | tr '[:upper:]' '[:lower:]' ;;
     esac
 }
