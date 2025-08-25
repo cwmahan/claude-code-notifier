@@ -142,7 +142,7 @@ If you prefer manual setup, add this to your `~/.claude/settings.json`:
 | Category | Applications |
 |----------|-------------|
 | **IDEs** | IntelliJ IDEA, Cursor, VS Code, WebStorm, PHPStorm, PyCharm, Sublime Text |
-| **Terminals** | Terminal, iTerm2, Ghostty, Alacritty |
+| **Terminals** | Terminal, iTerm2, Warp, Ghostty, Alacritty |
 | **Others** | Any application (basic support) |
 
 ## 🔍 Debugging
@@ -176,14 +176,17 @@ Edit the notification functions in `common.sh`:
 - **Timing**: Modify the focus detection logic
 - **Content**: Customize message formatting and context
 
-### Example: Adding Zed Editor
+### Example: Adding Warp Terminal
 
 ```bash
 # In common.sh, add to detect_originating_app():
-*"zed"*) echo "zed"; return ;;
+*"warp"*) echo "warp"; return ;;
 
 # Add to get_bundle_id():  
-"zed") echo "dev.zed.Zed" ;;
+"warp") echo "dev.warp.Warp-Stable" ;;
+
+# Add to get_focused_app():
+"Warp") echo "warp" ;;
 ```
 
 ## 🎨 Notification Types
